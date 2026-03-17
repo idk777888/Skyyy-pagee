@@ -1,0 +1,327 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>sorry shanvi</title>
+
+<style>
+
+body{
+margin:0;
+overflow:hidden;
+font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto;
+background:radial-gradient(circle at bottom,#1a1a40,#000);
+color:white;
+height:100vh;
+display:flex;
+align-items:center;
+justify-content:center;
+text-align:center;
+transition:background 2s ease;
+}
+
+#sky{
+position:absolute;
+width:100%;
+height:100%;
+overflow:hidden;
+}
+
+.star{
+position:absolute;
+border-radius:50%;
+opacity:0;
+animation:twinkle 3s infinite alternate;
+}
+
+.small{width:2px;height:2px;background:white;}
+.medium{width:3px;height:3px;background:white;box-shadow:0 0 6px white;}
+.big{width:5px;height:5px;background:white;box-shadow:0 0 15px white;}
+
+@keyframes twinkle{
+from{opacity:.2}
+to{opacity:1}
+}
+
+.centerStar{
+position:absolute;
+width:6px;
+height:6px;
+background:white;
+border-radius:50%;
+box-shadow:0 0 20px white,0 0 40px white;
+top:50%;
+left:50%;
+transform:translate(-50%,-50%);
+animation:pulseStar 2s infinite;
+}
+
+@keyframes pulseStar{
+0%{transform:translate(-50%,-50%) scale(1)}
+50%{transform:translate(-50%,-50%) scale(1.3)}
+100%{transform:translate(-50%,-50%) scale(1)}
+}
+
+.shooting{
+position:absolute;
+width:2px;
+height:80px;
+background:linear-gradient(white,transparent);
+transform:rotate(45deg);
+animation:shoot 1s linear forwards;
+}
+
+@keyframes shoot{
+to{transform:translate(-500px,500px) rotate(45deg);opacity:0}
+}
+
+#content{
+position:relative;
+z-index:5;
+max-width:90%;
+}
+
+#dialogue{
+font-size:24px;
+min-height:50px;
+margin-bottom:20px;
+opacity:0;
+transition:opacity .6s;
+}
+
+.show{
+opacity:1 !important;
+}
+
+button{
+padding:16px 30px;
+margin:10px;
+font-size:18px;
+border:none;
+border-radius:30px;
+background:white;
+color:black;
+font-weight:600;
+cursor:pointer;
+}
+
+#buttons{
+display:none;
+}
+
+#forgive{
+display:none;
+font-size:36px;
+padding:32px 65px;
+border-radius:45px;
+background:#ff5ca8;
+color:white;
+box-shadow:0 0 25px #ff5ca8,0 0 60px #ff5ca8;
+animation:pulse 2s infinite;
+}
+
+@keyframes pulse{
+50%{transform:scale(1.1)}
+}
+
+#yay{
+display:none;
+font-size:50px;
+font-weight:700;
+}
+
+.firework{
+position:absolute;
+width:6px;
+height:6px;
+border-radius:50%;
+background:white;
+animation:explode 1.5s ease-out forwards;
+}
+
+@keyframes explode{
+100%{transform:translate(var(--x),var(--y));opacity:0}
+}
+
+</style>
+</head>
+
+<body>
+
+<div id="sky"></div>
+
+<div id="content">
+<div id="dialogue"></div>
+
+<div id="buttons">
+<button onclick="mad()">Stay Mad</button>
+<button onclick="mad()">Stay Mad</button>
+</div>
+
+<button id="forgive" onclick="forgive()">FORGIVE SUAR</button>
+
+<div id="yay">YAYYYYYYY 🎉</div>
+</div>
+
+<script>
+
+const sky=document.getElementById("sky")
+const d=document.getElementById("dialogue")
+
+// ⭐ center star intro
+let center=document.createElement("div")
+center.className="centerStar"
+sky.appendChild(center)
+
+function showText(text,delay){
+setTimeout(()=>{
+d.classList.remove("show")
+setTimeout(()=>{
+d.innerText=text
+d.classList.add("show")
+},300)
+},delay)
+}
+
+// intro texts
+showText("hey…",1000)
+showText("are you still mad?",3500)
+showText("tap anywhere",6000)
+
+// tap to continue
+document.body.addEventListener("click",startExperience,{once:true})
+
+function startExperience(){
+
+center.remove()
+
+// ⭐ burst stars
+let types=["small","medium","big"]
+
+for(let i=0;i<250;i++){
+setTimeout(()=>{
+let s=document.createElement("div")
+s.className="star "+types[Math.floor(Math.random()*3)]
+s.style.left=Math.random()*100+"%"
+s.style.top=Math.random()*100+"%"
+sky.appendChild(s)
+setTimeout(()=>s.style.opacity=1,50)
+},i*10)
+}
+
+// shooting stars loop
+setInterval(()=>{
+let s=document.createElement("div")
+s.className="shooting"
+s.style.left=Math.random()*100+"%"
+s.style.top="0px"
+sky.appendChild(s)
+setTimeout(()=>s.remove(),1000)
+},5000)
+
+// text after burst
+showText("ok wait don't go 😭",500)
+showText("i know i messed up",3000)
+showText("so i made this for you",5500)
+
+// show buttons
+setTimeout(()=>{
+document.getElementById("buttons").style.display="block"
+},8000)
+
+}
+
+
+// clicks
+let messages=[
+"nooooo pleaseee forgive meee 🥺",
+"i am dumb but i like talking to uuu",
+"sorrryyyyy shanvi mammm",
+"ok but that button hurts my feelings",
+"please stop pressing stay mad 😭"
+]
+
+let c=0
+
+function mad(){
+d.innerText=messages[c%messages.length]
+d.classList.add("show")
+c++
+
+if(c>=5){
+document.getElementById("forgive").style.display="block"
+}
+}
+
+
+// ⭐ SHANVI stars
+function formName(){
+let text="SHANVI"
+let startX=window.innerWidth/2 - 120
+
+for(let i=0;i<text.length;i++){
+for(let j=0;j<20;j++){
+let star=document.createElement("div")
+star.className="star big"
+star.style.left=(startX + i*40 + Math.random()*20)+"px"
+star.style.top=(200 + Math.random()*60)+"px"
+sky.appendChild(star)
+setTimeout(()=>star.style.opacity=1,50)
+}
+}
+}
+
+
+// 💖 heart fireworks
+function heartFirework(x,y){
+for(let t=0;t<Math.PI*2;t+=0.2){
+let f=document.createElement("div")
+f.className="firework"
+f.style.left=x+"px"
+f.style.top=y+"px"
+
+let dx=16*Math.pow(Math.sin(t),3)
+let dy=-(13*Math.cos(t)-5*Math.cos(2*t)-2*Math.cos(3*t)-Math.cos(4*t))
+
+f.style.setProperty("--x",dx*10+"px")
+f.style.setProperty("--y",dy*10+"px")
+
+document.body.appendChild(f)
+setTimeout(()=>f.remove(),1500)
+}
+}
+
+
+// 🎆 final (UNCHANGED core vibe)
+function forgive(){
+
+document.body.style.background="linear-gradient(180deg,#2b1055,#7597de)"
+
+document.getElementById("buttons").style.display="none"
+document.getElementById("forgive").style.display="none"
+
+d.innerText=""
+
+formName()
+
+setTimeout(()=>{
+document.getElementById("yay").style.display="block"
+},1500)
+
+setTimeout(()=>{
+for(let i=0;i<6;i++){
+setTimeout(()=>{
+heartFirework(
+Math.random()*window.innerWidth,
+Math.random()*window.innerHeight/2
+)
+},i*400)
+}
+},2000)
+
+}
+
+</script>
+
+</body>
+</html>
